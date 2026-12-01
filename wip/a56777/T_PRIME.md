@@ -77,7 +77,8 @@ So `Delta(m) <= X < m`, and by (F) `m` has only one prime: `m = l^k`, `k >= 3`,
   For `p = 17` the equation is `(39 - t)(X + 3) = 156` with `X + 3 >= 292`; for `p = 19` it is
   `(26 - t)(X + 2) = 78` with `X + 2 >= 363`. Both are impossible.
 
-(The oddness of `p` is used: `p = 18, X = 528, Y = 156, l = 61` satisfies (2.1).)
+(That `p` is an odd prime is used: `(p, X, Y, l) = (18, 528, 156, 61)` and `(15, 267, 39, 103)`
+satisfy (2.1). The second is why the Lean lemma `case_A` carries the hypothesis `p ≠ 15`.)
 
 **B. `m = r^c` with `c >= 3`, `n` with two distinct prime factors.** Put `X = r^(c-1)`.
 By (F), `sigma(n) phi(n) + n <= n^2`. But (identity B1)
@@ -285,7 +286,8 @@ primality is assumed.
   Impossible.
 * **N.** `q, s >= 5`, `U (q+2) = V (s+2)`, `U q + 4 = V s`, `U = 3^(a-1) q^(b-1)`,
   `V = 3^(c-1) s^(d-1)`, `a + b >= 3`, `c + d >= 3`, `a = 1` or `c = 1`. Then (4.2).
-* **A.** `p` odd, `p >= 17`, `X >= p^2`, `Y >= 1`: (2.1) has no solution.
+* **A.** `p` odd, `p >= 17`, `X >= p^2`, `Y >= 1`: (2.1) has no solution. (In Lean: `p >= 3`
+  odd, `p != 15`, `Y >= 2`; the cases `p <= 13` are part of the lemma.)
 
 ## 8. Search results
 
@@ -323,6 +325,9 @@ prime of odd exponent on each side. By case A and T', what remains of it is exac
     n = p^a q^b  (two primes, a + b >= 3)   and   omega(n + 12) >= 3,
 
 the mirror image of the two-prime branch of step R1.H1.R1.H4. In that remaining case
-`8` divides `phi(n + 12)`, so `phi(n) = 4 mod 8` and `p = q = 3 mod 4`. The planned reduction
-R1.H1.R1.H3.R1 proves everything else and leaves this case as hypotheses split by the shape of
-`n`: `p q^b`, `p^a q`, and both exponents at least two.
+`8` divides `phi(n + 12)`, so `phi(n) = 4 mod 8` and `p = q = 3 mod 4`. The reduction
+`OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.lean` proves everything else (case A,
+case B, sections 4 and 5, in that order of the file: `no_prime_power_left`,
+`no_shift_prime_power` / `no_shift_three_power`, `three_case`, `coprime_case`, assembled in
+`two_vs_two` and `main`) and leaves this case as three hypotheses split by the shape of `n`:
+`p q^b`, `p^a q`, and both exponents at least two. `tools/check.sh` accepted it on 2026-12-01.

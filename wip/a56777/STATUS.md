@@ -1,6 +1,6 @@
 # Status
 
-Last update: 2026-12-01, cloud session (tasks 1 and 2 done; T' proved on paper; Lean file for it in progress).
+Last update: 2026-12-01, cloud session. All three Lean files are accepted by `tools/check.sh`; T' is proved on paper and in Lean.
 
 ## Filed already (do not refile)
 
@@ -13,7 +13,7 @@ Last update: 2026-12-01, cloud session (tasks 1 and 2 done; T' proved on paper; 
 |---|---|---|
 | `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H4.R1.lean` | `accepted` (2026-12-01) | `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H4.R1.verdict.json` |
 | `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.lean` | `accepted` (2026-12-01) | `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.verdict.json` |
-| `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.lean` | not written yet | none |
+| `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.lean` | `accepted` (2026-12-01) | `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.verdict.json` |
 
 Nothing here has been filed. Filing is done elsewhere, after the owner has seen the files.
 
@@ -23,8 +23,8 @@ Nothing here has been filed. Filing is done elsewhere, after the owner has seen 
 2. (done) Twin for step R2.H1.R1.H4 as `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.lean`.
 3. T' (`TWO_LENSES_2026-12-01.md`, section 4).
    a. (done) Paper proof, complete: `T_PRIME.md`; scripts in `scripts/`.
-   b. (in progress) Lean reduction of step R1.H1.R1.H3,
-      `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.lean`.
+   b. (done) Lean reduction of step R1.H1.R1.H3,
+      `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.lean`: all of T' is proved in it.
 
 ## Log
 
@@ -89,6 +89,30 @@ No claim of the earlier notes turned out false. Two statements needed a hypothes
 explicit, both recorded in `T_PRIME.md`: the prime-power case uses that `p` is odd
 (`p = 18, X = 528` solves the pair of equations), and the `E` argument uses that `k` is odd.
 
-Task 3b, so far. The integer case lemmas of `T_PRIME.md`, section 7 (S-i, E1, SQ, S-iv, N, A)
-compile in a scratch file against the pinned formal-conjectures. They are not yet assembled into
-a reduction file, and nothing about R1.H1.R1.H3.R1 has been through `tools/check.sh`.
+Task 3b. `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.lean` (about 1500 lines) is a
+reduction of step R1.H1.R1.H3. Verdict: `accepted` ("kernel accepted; axioms within propext,
+Classical.choice, Quot.sound"), no warnings, 37 seconds.
+
+What it proves, with no part of T' left as a hypothesis:
+
+* `n = p^e` (`e >= 3`) against any `n + 12` with at least three prime factors;
+* `n = p^a q^b` against `n + 12` a prime power;
+* `n = p^a q^b` against `n + 12 = r^c s^d`: the shared prime 3 and the four cases with four
+  distinct primes of `T_PRIME.md`, section 5.
+
+What it leaves, as its three hypotheses: `n = p^a q^b` with `n + 12` having at least three
+distinct prime factors, split into H1 `n = p * q ^ b` (`2 <= b`), H2 `n = p ^ a * q` (`2 <= a`),
+H3 `n = p ^ a * q ^ b` (`2 <= a`, `2 <= b`). Each keeps `Odd n`, `A n` and the odd-exponent
+assumption on `n + 12` (H3 also the one on `n`), and carries four facts that the file proves
+for this case: `3 <= (n + 12).primeFactors.card`, `8 | (n + 12).totient`,
+`n.totient % 8 = 4`, `p % 4 = 3` and `q % 4 = 3`. The assumptions of the step that follow from
+the stated shape (`n.primeFactors.card <= 2`, the two length bounds, the squarefree disjunction,
+and in H1, H2 the odd-exponent assumption on `n`) are not repeated.
+
+The integer lemmas in the file are the ones of `T_PRIME.md`, section 7, under the names
+`case_i`, `case_E`, `case_SQ`, `case_iv_gt`, `case_N1` to `case_N3`, `case_A`. One difference
+from the paper: `case_A` assumes `p != 15` instead of `p >= 17`, because `(15, 267, 39, 103)`
+solves the two equations; a prime above 13 is at least 17 either way.
+
+Not done, and not attempted: nothing is filed; the hypotheses H1 to H3 of this reduction and
+those of the two H4 reductions (two primes against three or more) are open.

@@ -224,8 +224,11 @@ report("N     (shared prime 3: only the family n = 3^a q, m = 3 (q+2)^2, 3^(a-1)
 #   (p-1) Y = X (p-13) + 12  and  L Y = p X + 12.                     Claim: impossible.
 #   (For p <= 11 the right side of the first equation is negative; p = 13 gives Y = 1.)
 #   "p odd" is needed: p = 18, X = 528, Y = 156, L = 61 satisfies both equations.
+#   Between 13 and 17 the odd number p = 15 has solutions too (X = 267, Y = 39, L = 103), which is
+#   why the Lean lemma assumes p != 15; a prime p > 13 is at least 17.
 # ---------------------------------------------------------------------------------------------
 assert 17 * 156 == 528 * 5 + 12 and 61 * 156 == 18 * 528 + 12
+assert 14 * 39 == 267 * 2 + 12 and 103 * 39 == 15 * 267 + 12
 bad, cnt = [], 0
 for p in range(17, 400, 2):
     # X only needs to be >= p^2; the bound g X + 12 <= 156 (g + 12) of the proof makes larger X impossible,
