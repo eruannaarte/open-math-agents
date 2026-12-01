@@ -312,7 +312,6 @@ theorem no_shift_three_power {n e : ℕ} (he : 3 ≤ e) (hpe : n + 12 = 3^e)
       linarith
     push_cast at hdef
     rw [hσn, hφn, hnz] at hdef
-    norm_num at hdef
     have e2 : 2 * (9 * ((S - 12) * (2 * X - 12))) = 9 * ((9 * X - 25) * (2 * X - 12)) := by
       linear_combination (9 * (2 * X - 12)) * hSz
     have hprod : 0 ≤ (X - 27) * X := mul_nonneg (by linarith) (by linarith)
