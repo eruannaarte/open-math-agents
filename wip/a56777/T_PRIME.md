@@ -331,3 +331,8 @@ case B, sections 4 and 5, in that order of the file: `no_prime_power_left`,
 `no_shift_prime_power` / `no_shift_three_power`, `three_case`, `coprime_case`, assembled in
 `two_vs_two` and `main`) and leaves this case as three hypotheses split by the shape of `n`:
 `p q^b`, `p^a q`, and both exponents at least two. `tools/check.sh` accepted it on 2026-12-01.
+
+Step R2.H1.R1.H3 is the same statement with at least four prime factors on each side and five
+on one. T' applies to it unchanged, and
+`OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H3.R1.lean` is the corresponding reduction
+(same lemmas, accepted on 2026-12-01).

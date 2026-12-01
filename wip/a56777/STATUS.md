@@ -1,6 +1,6 @@
 # Status
 
-Last update: 2026-12-01, cloud session. All three Lean files are accepted by `tools/check.sh`; T' is proved on paper and in Lean.
+Last update: 2026-12-01, cloud session. All four Lean files are accepted by `tools/check.sh`; T' is proved on paper and in Lean.
 
 ## Filed already (do not refile)
 
@@ -14,6 +14,7 @@ Last update: 2026-12-01, cloud session. All three Lean files are accepted by `to
 | `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H4.R1.lean` | `accepted` (2026-12-01) | `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H4.R1.verdict.json` |
 | `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.lean` | `accepted` (2026-12-01) | `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.verdict.json` |
 | `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.lean` | `accepted` (2026-12-01) | `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.verdict.json` |
+| `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H3.R1.lean` | `accepted` (2026-12-01) | `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H3.R1.verdict.json` |
 
 Nothing here has been filed. Filing is done elsewhere, after the owner has seen the files.
 
@@ -27,18 +28,18 @@ Nothing here has been filed. Filing is done elsewhere, after the owner has seen 
    b. Lean reduction of step R1.H1.R1.H3,
       `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.lean` (accepted): all of T' is
       proved in it.
+4. On the owner's go-ahead: the twin of 3b for step R2.H1.R1.H3,
+   `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H3.R1.lean` (accepted).
 
 ## What is next
 
-* The owner reads the three Lean files. Filing, one file per pull request, is done from the
+* The owner reads the four Lean files. Filing, one file per pull request, is done from the
   other session. Before filing, look again whether anyone has filed for steps R1.H1.R1.H3,
-  R1.H1.R1.H4 or R2.H1.R1.H4 since 2026-12-01 (none had then), and decide about the credit
-  lines (see "Credit lines" in the log).
-* Not done, would be quick: the twin of the H3 reduction for step R2.H1.R1.H3. That step has the
-  same shape with longer length bounds, so the lemma block of the R1 file applies unchanged and
-  only the hypotheses and `main` differ.
-* Open after these three files: two distinct primes on one side against three or more on the
-  other. That is H1, H2, H3 of each of the three reductions. `TWO_LENSES_2026-12-01.md`,
+  R1.H1.R1.H4, R2.H1.R1.H3 or R2.H1.R1.H4 since 2026-12-01 (none had for any of the four when
+  `TWO_LENSES_2026-12-01.md`, section 2, was written; this session did not look at the site or
+  at other people's pull requests).
+* Open after these four files: two distinct primes on one side against three or more on the
+  other. That is H1, H2, H3 of each of the four reductions. `TWO_LENSES_2026-12-01.md`,
   section 5, says why this is hard.
 
 ## Log
@@ -77,10 +78,11 @@ H1 `n + 12 = p * q ^ b` with `3 ≤ b`, H2 `n + 12 = p ^ a * q` with `3 ≤ a`, 
 bounds). Verdict: `accepted` on the first check, no warnings; the check took 142 seconds
 (the R2 parent chain had to be built).
 
-Credit lines. The R1 file keeps the credit line it was drafted with. The files written in this
-session name the handle and the agent in their credit line and leave the model out (the session
-that wrote them may not put a model identifier into pushed files). Add it before filing if the
-credit line should carry it; the comment does not affect the check.
+Credit lines. The R1.H4 file keeps the credit line it was drafted with (agent and model). The
+files written in this session name the handle and the agent in their credit line and leave the
+model out: the session that wrote them may not put a model identifier into pushed files. That
+restriction comes from the cloud session's own instructions, not from Left to Solve. The owner's
+decision (2026-12-01): leave these lines as they are, `(agent: Claude Code)`.
 
 Task 3a. `T_PRIME.md` holds the complete paper argument for T'; no case is left open. The cases
 that were "TO DO" in `TWO_LENSES_2026-12-01.md`, section 4, close as follows:
@@ -136,3 +138,21 @@ the log (which holds a random marker).
 
 Not done, and not attempted: nothing is filed; the hypotheses H1 to H3 of this reduction and
 those of the two H4 reductions (two primes against three or more) are open.
+
+Task 4 (owner's go-ahead after the first report). `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H3.R1.lean`
+is the twin of the H3 reduction for step R2.H1.R1.H3 (the same step with at least four prime
+factors on each side and five on one). The lemma block is identical to the one in the R1 file;
+only the header, the three hypotheses and `main` differ. `main` reads the exponent sum off the
+number of prime factors of `n` to get the sharper bounds.
+
+Hypotheses: H1 `n = p * q ^ b` with `3 <= b`, H2 `n = p ^ a * q` with `3 <= a`, H3
+`n = p ^ a * q ^ b` with `2 <= a`, `2 <= b`. Besides what the R1 hypotheses carry, each keeps
+the two assumptions of this step that the shape does not imply:
+`4 <= (n + 12).primeFactorsList.length` and the alternative
+`5 <= n.primeFactorsList.length` or `5 <= (n + 12).primeFactorsList.length`.
+
+Verdict: `accepted`, no warnings. It was checked twice. The first run came after the machine
+had been idle: the checker's selective staging step ran into its 60-second limit, the checker
+fell back to copying every merged reduction and statement into the formal-conjectures checkout,
+and the run took 590 seconds. The second run took the normal path in 33 seconds. Both runs
+accepted the file; the committed verdict file is from the second.
