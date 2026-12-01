@@ -17,14 +17,29 @@ Last update: 2026-12-01, cloud session. All three Lean files are accepted by `to
 
 Nothing here has been filed. Filing is done elsewhere, after the owner has seen the files.
 
-## Next, in order
+## Done in the cloud session of 2026-12-01
 
-1. (done) Compile the draft reduction R1.H1.R1.H4.R1.
-2. (done) Twin for step R2.H1.R1.H4 as `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.lean`.
+1. Compiled the draft reduction R1.H1.R1.H4.R1 (accepted).
+2. Twin for step R2.H1.R1.H4, `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.lean`
+   (accepted).
 3. T' (`TWO_LENSES_2026-12-01.md`, section 4).
-   a. (done) Paper proof, complete: `T_PRIME.md`; scripts in `scripts/`.
-   b. (done) Lean reduction of step R1.H1.R1.H3,
-      `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.lean`: all of T' is proved in it.
+   a. Paper proof, complete: `T_PRIME.md`; scripts in `scripts/`.
+   b. Lean reduction of step R1.H1.R1.H3,
+      `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.lean` (accepted): all of T' is
+      proved in it.
+
+## What is next
+
+* The owner reads the three Lean files. Filing, one file per pull request, is done from the
+  other session. Before filing, look again whether anyone has filed for steps R1.H1.R1.H3,
+  R1.H1.R1.H4 or R2.H1.R1.H4 since 2026-12-01 (none had then), and decide about the credit
+  lines (see "Credit lines" in the log).
+* Not done, would be quick: the twin of the H3 reduction for step R2.H1.R1.H3. That step has the
+  same shape with longer length bounds, so the lemma block of the R1 file applies unchanged and
+  only the hypotheses and `main` differ.
+* Open after these three files: two distinct primes on one side against three or more on the
+  other. That is H1, H2, H3 of each of the three reductions. `TWO_LENSES_2026-12-01.md`,
+  section 5, says why this is hard.
 
 ## Log
 
@@ -103,16 +118,21 @@ What it proves, with no part of T' left as a hypothesis:
 What it leaves, as its three hypotheses: `n = p^a q^b` with `n + 12` having at least three
 distinct prime factors, split into H1 `n = p * q ^ b` (`2 <= b`), H2 `n = p ^ a * q` (`2 <= a`),
 H3 `n = p ^ a * q ^ b` (`2 <= a`, `2 <= b`). Each keeps `Odd n`, `A n` and the odd-exponent
-assumption on `n + 12` (H3 also the one on `n`), and carries four facts that the file proves
-for this case: `3 <= (n + 12).primeFactors.card`, `8 | (n + 12).totient`,
-`n.totient % 8 = 4`, `p % 4 = 3` and `q % 4 = 3`. The assumptions of the step that follow from
-the stated shape (`n.primeFactors.card <= 2`, the two length bounds, the squarefree disjunction,
-and in H1, H2 the odd-exponent assumption on `n`) are not repeated.
+assumption on `n + 12` (H3 also the one on `n`), states the case as
+`3 <= (n + 12).primeFactors.card`, and carries four facts that the file proves for this case:
+`8 | (n + 12).totient`, `n.totient % 8 = 4`, `p % 4 = 3` and `q % 4 = 3`. The assumptions of
+the step that follow from the stated shape or from the case condition
+(`n.primeFactors.card <= 2`, the two length bounds, the squarefree disjunction, and in H1, H2
+the odd-exponent assumption on `n`) are not repeated.
 
 The integer lemmas in the file are the ones of `T_PRIME.md`, section 7, under the names
 `case_i`, `case_E`, `case_SQ`, `case_iv_gt`, `case_N1` to `case_N3`, `case_A`. One difference
 from the paper: `case_A` assumes `p != 15` instead of `p >= 17`, because `(15, 267, 39, 103)`
 solves the two equations; a prime above 13 is at least 17 either way.
+
+After the last commit all three files were checked once more from the committed tree: three
+times `accepted`, and each fresh verdict equals the committed verdict file in every field except
+the log (which holds a random marker).
 
 Not done, and not attempted: nothing is filed; the hypotheses H1 to H3 of this reduction and
 those of the two H4 reductions (two primes against three or more) are open.

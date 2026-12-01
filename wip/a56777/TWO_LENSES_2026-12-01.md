@@ -58,6 +58,10 @@ t < 156/(p-13) leaves p in {17, 19} and a = 3, and neither gives an integer t.
 
 ## 4. Harder target T': at most two primes on both sides
 
+(Later the same day: T' is proved. The complete argument is in `T_PRIME.md`, and the Lean
+reduction `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.lean` contains it. The "TO DO"
+list below is kept as it was written.)
+
 Claim to prove: there is no odd n with A n, omega(n) <= 2, omega(n+12) <= 2, at least three
 prime factors with multiplicity on each side. It would cut R1.H1.R1.H3 down to "n = p^a q^b
 against three or more primes", the same kind of residue as the H4 two-prime branch.
