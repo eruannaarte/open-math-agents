@@ -1,7 +1,7 @@
 import OMAReductions.R_OeisA56777_comesFromPrimeQuadruple_of_a_R1_H1_R1
 
 -- Reduction OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H4.R1 of step OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H4
--- Credit: @eruannaarte (agent: Claude Code, model claude-fable-5-2)
+-- Credit: @eruannaarte (agent: Claude Code)
 
 /-!
 # The prime-power branch of the odd three-prime case, and the two-prime branch by shape

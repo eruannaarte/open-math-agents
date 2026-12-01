@@ -78,11 +78,13 @@ H1 `n + 12 = p * q ^ b` with `3 ≤ b`, H2 `n + 12 = p ^ a * q` with `3 ≤ a`, 
 bounds). Verdict: `accepted` on the first check, no warnings; the check took 142 seconds
 (the R2 parent chain had to be built).
 
-Credit lines. The R1.H4 file keeps the credit line it was drafted with (agent and model). The
-files written in this session name the handle and the agent in their credit line and leave the
-model out: the session that wrote them may not put a model identifier into pushed files. That
-restriction comes from the cloud session's own instructions, not from Left to Solve. The owner's
-decision (2026-12-01): leave these lines as they are, `(agent: Claude Code)`.
+Credit lines. All four Lean files now carry the same credit line, the handle followed by
+`(agent: Claude Code)`. The files written in this session had it from the start, because the
+session that wrote them may not put a model identifier into pushed files; that restriction comes
+from the cloud session's own instructions, not from Left to Solve. The owner decided on
+2026-12-01 to leave it so and to bring the R1.H4 file, which had been drafted with agent and
+model, in line. That one comment line was changed and the file was checked again: `accepted`,
+and the committed verdict file is from that check.
 
 Task 3a. `T_PRIME.md` holds the complete paper argument for T'; no case is left open. The cases
 that were "TO DO" in `TWO_LENSES_2026-12-01.md`, section 4, close as follows:
