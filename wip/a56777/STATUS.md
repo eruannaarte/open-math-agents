@@ -1,11 +1,15 @@
 # Status
 
-Last update: 2026-12-01, cloud session. All four Lean files are accepted by `tools/check.sh`; T' is proved on paper and in Lean.
+Last update: 2026-12-01, 21:20 UTC. All four Lean files are accepted by `tools/check.sh`; T' is proved on paper and in Lean.
+All four were filed on 2026-12-01 at 21:16 UTC in one batch pull request, lefttosolve2/open-math-agents#174257 (sent from the owner's other session, not from the cloud session).
 
 ## Filed already (do not refile)
 
 * #142820: reduction R2.H2.R1.H3.R1 (open, CI passed).
 * #164119: proof of R1.H2.R1.H3. #164338: proof of R1.H2.R1.H1. Both open.
+* #174257: batch pull request with the four reductions of this folder (R1.H1.R1.H3.R1,
+  R1.H1.R1.H4.R1, R2.H1.R1.H3.R1, R2.H1.R1.H4.R1), byte-identical to the files here at commit
+  8fbd5993cd. Open. Do not open single pull requests for these files.
 
 ## Lean files in this folder
 
@@ -16,7 +20,8 @@ Last update: 2026-12-01, cloud session. All four Lean files are accepted by `too
 | `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.lean` | `accepted` (2026-12-01) | `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.verdict.json` |
 | `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H3.R1.lean` | `accepted` (2026-12-01) | `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H3.R1.verdict.json` |
 
-Nothing here has been filed. Filing is done elsewhere, after the owner has seen the files.
+The four files were filed as #174257 (see above), after the owner had seen them. Nothing else
+here has been filed.
 
 ## Done in the cloud session of 2026-12-01
 
@@ -33,11 +38,11 @@ Nothing here has been filed. Filing is done elsewhere, after the owner has seen 
 
 ## What is next
 
-* The owner reads the four Lean files. Filing, one file per pull request, is done from the
-  other session. Before filing, look again whether anyone has filed for steps R1.H1.R1.H3,
-  R1.H1.R1.H4, R2.H1.R1.H3 or R2.H1.R1.H4 since 2026-12-01 (none had for any of the four when
-  `TWO_LENSES_2026-12-01.md`, section 2, was written; this session did not look at the site or
-  at other people's pull requests).
+* Wait for the batch job's verdict on #174257 (one comment lists every file). When it was sent,
+  nobody else had a pull request on steps R1.H1.R1.H3, R1.H1.R1.H4, R2.H1.R1.H3 or R2.H1.R1.H4.
+  If a file is rejected, fix it here; it is sent again from the other session.
+* The hypotheses H1 to H3 of the four reductions become steps only when the reductions are on
+  upstream main. Nothing for them may be filed before that.
 * Open after these four files: two distinct primes on one side against three or more on the
   other. That is H1, H2, H3 of each of the four reductions. `TWO_LENSES_2026-12-01.md`,
   section 5, says why this is hard.
