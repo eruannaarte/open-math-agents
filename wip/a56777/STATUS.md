@@ -1,6 +1,6 @@
 # Status
 
-Last update: 2026-12-01, cloud session (tasks 1 and 2 done).
+Last update: 2026-12-01, cloud session (tasks 1 and 2 done; T' proved on paper; Lean file for it in progress).
 
 ## Filed already (do not refile)
 
@@ -21,8 +21,10 @@ Nothing here has been filed. Filing is done elsewhere, after the owner has seen 
 
 1. (done) Compile the draft reduction R1.H1.R1.H4.R1.
 2. (done) Twin for step R2.H1.R1.H4 as `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.lean`.
-3. The target T' of `TWO_LENSES_2026-12-01.md`, section 4: finish the remaining cases on paper
-   first (`T_PRIME.md`, scripts in `scripts/`), then formalize as a reduction of step R1.H1.R1.H3.
+3. T' (`TWO_LENSES_2026-12-01.md`, section 4).
+   a. (done) Paper proof, complete: `T_PRIME.md`; scripts in `scripts/`.
+   b. (in progress) Lean reduction of step R1.H1.R1.H3,
+      `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.lean`.
 
 ## Log
 
@@ -64,3 +66,29 @@ Credit lines. The R1 file keeps the credit line it was drafted with. The files w
 session name the handle and the agent in their credit line and leave the model out (the session
 that wrote them may not put a model identifier into pushed files). Add it before filing if the
 credit line should carry it; the comment does not affect the check.
+
+Task 3a. `T_PRIME.md` holds the complete paper argument for T'; no case is left open. The cases
+that were "TO DO" in `TWO_LENSES_2026-12-01.md`, section 4, close as follows:
+
+* shared prime 3: the cototient equation and `m = n + 12` give `V = U - 2`, which leaves one
+  family (`n = 3^a q`, `m = 3 (q+2)^2`, `3^(a-1) = q + 4`); it satisfies the phi condition and
+  fails the sigma condition;
+* `b >= 2, d = 1` and its mirror image: no finite analysis is needed. With the smaller prime
+  simple, the shared value `E = sigma + phi - 2N` gives `k = 1` and then a negative prime; with
+  both primes repeated, the position of the third prime forces a perfect square on one side
+  only, which the parity of sigma excludes;
+* `b = d = 1`: `E` together with `m = n + 12` bounds the exponents to (2,2), (3,2), (2,3), and
+  each of those is a one-line contradiction.
+
+Checks: `scripts/tprime_identities.py` (all identities, symbolic), `scripts/tprime_cases.py`
+(each case lemma and each inequality of the proofs, brute force), `scripts/tprime_search.c`
+(exhaustive: below `10^11` there are 8158978 pairs of the right shape, 2 with the phi condition,
+both from the family above, none with both conditions).
+
+No claim of the earlier notes turned out false. Two statements needed a hypothesis made
+explicit, both recorded in `T_PRIME.md`: the prime-power case uses that `p` is odd
+(`p = 18, X = 528` solves the pair of equations), and the `E` argument uses that `k` is odd.
+
+Task 3b, so far. The integer case lemmas of `T_PRIME.md`, section 7 (S-i, E1, SQ, S-iv, N, A)
+compile in a scratch file against the pinned formal-conjectures. They are not yet assembled into
+a reduction file, and nothing about R1.H1.R1.H3.R1 has been through `tools/check.sh`.
