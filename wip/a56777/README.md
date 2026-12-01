@@ -9,6 +9,7 @@ single-file pull requests made separately, from branches named `oma/<id>`.
 | File | What it is |
 |---|---|
 | `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H4.R1.lean` | Reduction of step R1.H1.R1.H4: proves the prime-power branch, leaves the two-prime branch as H1, H2, H3. `tools/check.sh` verdict `accepted` on 2026-12-01 (see the `.verdict.json` next to it). Not filed. |
+| `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.lean` | The twin for step R2.H1.R1.H4 (`5 ≤ e`, `4 ≤ a + b`): same prime-power argument, two-prime branch left as H1 (`p * q^b`, `3 ≤ b`), H2 (`p^a * q`, `3 ≤ a`), H3 (both exponents at least two). `tools/check.sh` verdict `accepted` on 2026-12-01. Not filed. |
 | `TWO_LENSES_2026-12-01.md` | The reformulation (shared cototient and aliquot sum), the H4 reductions, and the plan for the "two primes on both sides" target. Start here. |
 | `TREE_SCAN_2026-11-30.md` | Earlier scan of the reduction tree. |
 | `H2_NOTES.md` | Why the shape r^2 s^2 t of #142820 is stuck. |

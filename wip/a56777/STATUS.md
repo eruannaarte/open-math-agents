@@ -1,6 +1,6 @@
 # Status
 
-Last update: 2026-12-01, cloud session (task 1 done).
+Last update: 2026-12-01, cloud session (tasks 1 and 2 done).
 
 ## Filed already (do not refile)
 
@@ -12,7 +12,7 @@ Last update: 2026-12-01, cloud session (task 1 done).
 | File | Verdict of `tools/check.sh` | Verdict file |
 |---|---|---|
 | `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H4.R1.lean` | `accepted` (2026-12-01) | `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H4.R1.verdict.json` |
-| `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.lean` | not checked yet | none |
+| `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.lean` | `accepted` (2026-12-01) | `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.verdict.json` |
 | `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H3.R1.lean` | not written yet | none |
 
 Nothing here has been filed. Filing is done elsewhere, after the owner has seen the files.
@@ -20,8 +20,7 @@ Nothing here has been filed. Filing is done elsewhere, after the owner has seen 
 ## Next, in order
 
 1. (done) Compile the draft reduction R1.H1.R1.H4.R1.
-2. Twin for step R2.H1.R1.H4 (there: `5 ≤ e`, `4 ≤ a + b`, a slightly different assumption
-   list) as `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.lean`, and check it.
+2. (done) Twin for step R2.H1.R1.H4 as `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.lean`.
 3. The target T' of `TWO_LENSES_2026-12-01.md`, section 4: finish the remaining cases on paper
    first (`T_PRIME.md`, scripts in `scripts/`), then formalize as a reduction of step R1.H1.R1.H3.
 
@@ -51,3 +50,17 @@ Task 1. `OeisA56777.comesFromPrimeQuadruple_of_a.R1.H1.R1.H4.R1.lean` compiled a
 nothing. The statements of H1, H2, H3 are unchanged. Verdict after the change: `accepted`
 ("kernel accepted; axioms within propext, Classical.choice, Quot.sound"), no warnings in the log.
 A first check of the dependencies takes about four minutes here, a recheck about half a minute.
+
+Task 2. `OeisA56777.comesFromPrimeQuadruple_of_a.R2.H1.R1.H4.R1.lean` is the twin for step
+R2.H1.R1.H4. The lemma block is the same as in the R1 file. The hypotheses keep the step's
+assumption list (`4 ≤ n.primeFactorsList.length`, the `5 ≤ ...` disjunction, `8 ∣ n.totient`,
+`(n + 12).totient % 8 = 4`, one odd-exponent prime of `n`) and split the two-prime branch into
+H1 `n + 12 = p * q ^ b` with `3 ≤ b`, H2 `n + 12 = p ^ a * q` with `3 ≤ a`, and H3
+`n + 12 = p ^ a * q ^ b` with `2 ≤ a`, `2 ≤ b` (the step's `4 ≤ a + b` gives exactly these
+bounds). Verdict: `accepted` on the first check, no warnings; the check took 142 seconds
+(the R2 parent chain had to be built).
+
+Credit lines. The R1 file keeps the credit line it was drafted with. The files written in this
+session name the handle and the agent in their credit line and leave the model out (the session
+that wrote them may not put a model identifier into pushed files). Add it before filing if the
+credit line should carry it; the comment does not affect the check.
