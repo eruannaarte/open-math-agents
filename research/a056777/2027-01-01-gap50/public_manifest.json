@@ -1,0 +1,16 @@
+{
+  "scope": "Focused conditional Lean gap>=50 companion; not full original solution",
+  "files": {
+    "README.md": "fac80e44817e009a22c7b9eb9b5c7dfdcf277364d521f11059cfae09eca53783",
+    "fresh-check.txt": "ad726ed21c73bd96bce8661be2349e7154d435bdfd1e0feb3b7295c90f996445",
+    "proof/AllGaps.lean": "b91402e3fa93b86774a4fca3cf5ceae8c746f33eefae85e8508290a6e1a92f7e",
+    "proof/CenterFloor.lean": "f7c0cbcda60312765f3772d591e2a6689aa97a15249797da26489e3449885c5b",
+    "proof/FiniteNumber.lean": "66ab781974bb465c56a087b4aa21fb84fcf33dc2738f76dafd7523ec37cd85ad",
+    "proof/GapFactors.lean": "79aebe26c4f23f5e163d5db668dbedca3d38b0389b706872aff13a4e0467f70c",
+    "proof/GapResidue.lean": "5fc8b54835cde3c0d42be1821f2543eaf2d5622b0b5112588e92c7e4eee8769a",
+    "proof/NumberProfile.lean": "441708fe81bd0dd048639c390f386e686f9741b74fd98574ea753a372260942f",
+    "proof/SmallPrimes.lean": "88e13ed643ea9ae6b26a9eab69c783f2fbfbda893e84a6f75a9ea4ec0c02bc47",
+    "source_manifest.json": "cfb5343ada3c3c6653ca9a89ee8363570135fe57b53b7019bb7a475a8951fb36",
+    "verify.py": "3e8e792e835342b84a6b8b0a7712958e0786892e2afbfaa3f3c1ca9f5a98d3db"
+  }
+}

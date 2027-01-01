@@ -1,0 +1,34 @@
+{
+  "scope": "Focused public companion for explicit conditional gap A>=50 theorem; not complete original solution",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "files": {
+    "proof/SmallPrimes.lean": {
+      "source": "six_proper_next/negative_small_quotient_2027_01_01/SmallPrimes.lean",
+      "sha256": "88e13ed643ea9ae6b26a9eab69c783f2fbfbda893e84a6f75a9ea4ec0c02bc47"
+    },
+    "proof/GapFactors.lean": {
+      "source": "six_proper_next/negative_small_quotient_2027_01_01/GapFactors.lean",
+      "sha256": "79aebe26c4f23f5e163d5db668dbedca3d38b0389b706872aff13a4e0467f70c"
+    },
+    "proof/FiniteNumber.lean": {
+      "source": "six_proper_next/negative_small_quotient_2027_01_01/FiniteNumber.lean",
+      "sha256": "66ab781974bb465c56a087b4aa21fb84fcf33dc2738f76dafd7523ec37cd85ad"
+    },
+    "proof/NumberProfile.lean": {
+      "source": "six_proper_next/negative_small_quotient_2027_01_01/NumberProfile.lean",
+      "sha256": "441708fe81bd0dd048639c390f386e686f9741b74fd98574ea753a372260942f"
+    },
+    "proof/CenterFloor.lean": {
+      "source": "six_proper_next/center_floor_formal_2027_01_01/CenterFloor.lean",
+      "sha256": "f7c0cbcda60312765f3772d591e2a6689aa97a15249797da26489e3449885c5b"
+    },
+    "proof/GapResidue.lean": {
+      "source": "six_proper_next/negative_gap_formal_2027_01_01/GapResidue.lean",
+      "sha256": "5fc8b54835cde3c0d42be1821f2543eaf2d5622b0b5112588e92c7e4eee8769a"
+    },
+    "proof/AllGaps.lean": {
+      "source": "six_proper_next/negative_gap_formal_2027_01_01/AllGaps.lean",
+      "sha256": "b91402e3fa93b86774a4fca3cf5ceae8c746f33eefae85e8508290a6e1a92f7e"
+    }
+  }
+}
